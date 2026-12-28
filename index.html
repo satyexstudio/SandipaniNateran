@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Govt. Sandipani Vidyalaya, Nateran (M.P.)</title>
+  <link rel="icon" type="image/png" href="SandipaniLogo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #c9a25e;
+      --gold-dark: #a67f3d;
+      --dark: #1f2428;
+      --darker: #161a1d;
+      --purple: #6a5377;
+      --light: #ffffff;
+      --offwhite: #f7f6f2;
+      --text: #2c2f33;
+      --muted: #666b70;
+      --border: #e5e2dc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--light);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ========== HERO WITH CENTERED LOGO NAV ========== */
+    .hero-wrapper {
+      position: relative;
+      min-height: 90vh;
+      background:
+        linear-gradient(rgba(22, 26, 29, 0.72), rgba(22, 26, 29, 0.78)),
+        url('HeroSection.jpg') center/cover no-repeat;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header-nav {
+      position: relative;
+      z-index: 20;
+      padding: 18px 0 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav-links.left { justify-content: flex-end; }
+    .nav-links.right { justify-content: flex-start; }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.9);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .center-crest {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: #fff;
+    }
+    .center-crest img {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      object-fit: contain;
+      background: #fff;
+      padding: 4px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+      display: block;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: rgba(22, 26, 29, 0.5);
+      border: 1px solid rgba(255,255,255,0.45);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      background: rgba(22, 26, 29, 0.96);
+      padding: 16px 20px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .hero-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 50px 20px 70px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .hero-subtitle-top {
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2rem, 5vw, 3.35rem);
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 18px;
+      letter-spacing: 0.2px;
+    }
+
+    .hero-content p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.88);
+      margin-bottom: 30px;
+      max-width: 600px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #161a1d;
+      padding: 12px 26px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid var(--gold);
+      transition: all 0.2s;
+    }
+    .btn-gold:hover { background: var(--gold-dark); border-color: var(--gold-dark); color: #fff; }
+
+    .btn-ghost {
+      background: transparent;
+      color: #fff;
+      padding: 12px 26px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.65);
+      transition: all 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ========== WELCOME SECTION ========== */
+    .welcome-section {
+      padding: 74px 0;
+      text-align: center;
+      background: var(--light);
+    }
+    .welcome-section h2 {
+      font-size: 2rem;
+      color: var(--dark);
+      margin-bottom: 16px;
+    }
+    .welcome-divider {
+      width: 56px;
+      height: 2px;
+      background: var(--gold);
+      margin: 0 auto 22px;
+    }
+    .welcome-section p {
+      max-width: 720px;
+      margin: 0 auto 22px;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+    .signature {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--dark);
+    }
+    .sig-role {
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-top: 2px;
+    }
+
+    /* ========== EVENTS & NOTICES SPLIT ========== */
+    .split-section {
+      padding: 64px 0;
+      background: var(--offwhite);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+    }
+    .col-heading {
+      font-size: 1.45rem;
+      color: var(--dark);
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--gold);
+      display: inline-block;
+    }
+    .event-feature-card {
+      background: var(--light);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .event-feature-card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+    }
+    .event-feature-body { padding: 18px; }
+    .event-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+    }
+    .event-feature-body h3 {
+      font-size: 1.2rem;
+      margin: 6px 0 8px;
+      color: var(--dark);
+    }
+    .event-feature-body p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .notice-stack { display: grid; gap: 14px; }
+    .notice-row {
+      display: flex;
+      gap: 14px;
+      background: var(--light);
+      border: 1px solid var(--border);
+      padding: 14px;
+      align-items: flex-start;
+    }
+    .notice-badge-box {
+      min-width: 66px;
+      text-align: center;
+      background: var(--dark);
+      color: var(--gold);
+      padding: 7px 6px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+    .notice-row h4 {
+      font-size: 0.96rem;
+      color: var(--dark);
+      margin-bottom: 4px;
+      font-family: 'Inter', sans-serif;
+    }
+    .notice-row p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ========== DARK STATS BANNER ========== */
+    .stats-banner {
+      padding: 60px 0;
+      background:
+        linear-gradient(rgba(22, 26, 29, 0.85), rgba(22, 26, 29, 0.85)),
+        url('SchoolView.jpg') center/cover no-repeat fixed;
+      color: #fff;
+      text-align: center;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.3rem;
+      color: var(--gold);
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .stat-label {
+      font-size: 0.82rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.85);
+      margin-top: 6px;
+    }
+
+    /* ========== FACULTY / STAFF SECTION ========== */
+    .staff-section {
+      padding: 70px 0;
+      background: var(--light);
+    }
+    .center-head {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .center-head h2 {
+      font-size: 1.9rem;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+    .center-head p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .staff-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .staff-card {
+      border: 1px solid var(--border);
+      background: var(--light);
+      padding: 24px 20px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .staff-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 26px rgba(0,0,0,0.06);
+    }
+    .staff-card.highlight {
+      background: var(--purple);
+      border-color: var(--purple);
+      color: #fff;
+    }
+    .staff-card.highlight .staff-role { color: #f0d79e; }
+    .staff-card.highlight .staff-phone { color: rgba(255,255,255,0.85); }
+    .staff-card.highlight .staff-btn {
+      background: var(--gold);
+      color: #161a1d;
+      border-color: var(--gold);
+    }
+    .staff-card.highlight .staff-btn.office {
+      background: transparent;
+      color: #fff;
+      border-color: rgba(255,255,255,0.5);
+    }
+
+    .staff-role {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 6px;
+    }
+    .staff-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+    .staff-phone {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .staff-btn {
+      display: inline-block;
+      padding: 8px 16px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid var(--dark);
+      color: var(--dark);
+      transition: all 0.2s;
+    }
+    .staff-btn:hover { background: var(--dark); color: #fff; }
+    .staff-btn.office {
+      border-style: dashed;
+      color: var(--muted);
+      border-color: var(--border);
+      cursor: default;
+    }
+    .staff-btn.office:hover { background: transparent; color: var(--muted); }
+
+    /* ========== PHOTO STRIP / NOSTALGIA GALLERY ========== */
+    .photo-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+    .strip-item {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .strip-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .strip-item:hover img { transform: scale(1.06); }
+    .strip-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(transparent 45%, rgba(22,26,29,0.85));
+      display: flex;
+      align-items: flex-end;
+      padding: 14px;
+      color: #fff;
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    /* ========== FOOTER ========== */
+    .footer-main {
+      background: var(--dark);
+      color: rgba(255,255,255,0.8);
+      padding: 54px 0 28px;
+      font-size: 0.9rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .footer-brand img {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #fff;
+      padding: 3px;
+      border: 2px solid var(--gold);
+      margin-bottom: 12px;
+    }
+    .footer-main h4 {
+      color: #fff;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+    }
+    .footer-links {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+    .footer-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 0.88rem;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.6);
+    }
+    .footer-bottom a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* ========== LIGHTBOX ========== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 92vw; max-height: 78vh; border: 2px solid var(--gold); }
+    .lightbox-cap { color: #fff; margin-top: 12px; font-size: 0.92rem; text-align: center; }
+
+    /* ========== RESPONSIVE / MOBILE FRIENDLY ========== */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .nav-grid {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .center-crest img {
+        width: 54px;
+        height: 54px;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .split-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .staff-grid { grid-template-columns: repeat(2, 1fr); }
+      .photo-strip { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .hero-wrapper {
+        min-height: 85vh;
+        background-position: center center;
+      }
+      .hero-content {
+        padding: 40px 16px 56px;
+      }
+      .hero-btns {
+        flex-direction: column;
+        width: 100%;
+        max-width: 280px;
+      }
+      .hero-btns a {
+        width: 100%;
+        text-align: center;
+      }
+      .stats-banner { background-attachment: scroll; }
+      .staff-grid { grid-template-columns: 1fr; }
+      .photo-strip { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO & CENTERED CREST NAV -->
+  <div class="hero-wrapper" id="home">
+    <header class="header-nav">
+      <div class="container">
+        <div class="nav-grid">
+          <nav class="nav-links left">
+            <a href="#welcome">Parichay</a>
+            <a href="#notices">Notices</a>
+          </nav>
+
+          <a href="#home" class="center-crest" aria-label="School Home">
+            <img src="SandipaniLogo.png" alt="Govt. Sandipani Vidyalaya Logo" onerror="this.style.display='none'" />
+          </a>
+
+          <nav class="nav-links right">
+            <a href="#staff">Staff</a>
+            <a href="#gallery">Yaadein</a>
+            <a href="#contact">Sampark</a>
+          </nav>
+
+          <button class="mobile-menu-btn" id="menuBtn" type="button" aria-label="Open Menu">☰ Menu</button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer" id="mobileDrawer">
+        <a href="#welcome" onclick="closeMenu()">Parichay</a>
+        <a href="#notices" onclick="closeMenu()">Notices</a>
+        <a href="#staff" onclick="closeMenu()">Staff</a>
+        <a href="#gallery" onclick="closeMenu()">Yaadein</a>
+        <a href="#contact" onclick="closeMenu()">Sampark</a>
+      </div>
+    </header>
+
+    <div class="hero-content">
+      <div class="hero-subtitle-top">Dist. Vidisha, Madhya Pradesh • Est. 1973</div>
+      <h1>Govt. Sandipani Vidyalaya, Nateran</h1>
+      <p>
+        Anushasan, sanskar aur gunvatta wali shiksha ke saath vidyarthiyon ke ujjwal bhavishya ki neev — hamare gaon ka gaurav.
+      </p>
+      <div class="hero-btns">
+        <a href="#notices" class="btn-gold">Latest Notices</a>
+        <a href="#gallery" class="btn-ghost">Past Nostalgia</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- WELCOME SECTION -->
+  <section class="welcome-section" id="welcome">
+    <div class="container">
+      <h2>Welcome</h2>
+      <div class="welcome-divider"></div>
+      <p>
+        <strong>Shaskiya Sandipani Vidyalaya, Nateran</strong> (Police Station ke peeche, Dist. Vidisha, M.P.) hamare kshetra ke vidyarthiyon ke liye shiksha aur sanskaron ka vishwasniya kendra raha hai. Yahan anubhavi shikshak, anushasit vatavaran aur khelkud va NCC gatividhiyon ke madhyam se har chhatra ko aage badhne ka avsar milta hai.
+      </p>
+      <div class="signature">R.G. Kurmi</div>
+      <div class="sig-role">Principal, Govt. Sandipani Vidyalaya, Nateran</div>
+    </div>
+  </section>
+
+  <!-- UPCOMING EVENTS & IMPORTANT NOTICES -->
+  <section class="split-section" id="notices">
+    <div class="container">
+      <div class="split-grid">
+        <!-- Left: Featured Event -->
+        <div>
+          <h2 class="col-heading">Campus Spotlight</h2>
+          <div class="event-feature-card">
+            <img src="Yoga.jpg" alt="International Yoga Day" onclick="openLightbox('Yoga.jpg', 'International Yoga Day — Govt. Sandipani Vidyalaya, Nateran')" onerror="this.src='https://placehold.co/800x500?text=Yoga.jpg'" />
+            <div class="event-feature-body">
+              <div class="event-tag">Event Highlight</div>
+              <h3>International Yoga Day</h3>
+              <p>Antarrashtriya Yog Diwas par vidyarthiyon aur shikshakon dwara prarthana maidan mein samuhik yogabhyas aur swasth jeevan ka sankalp.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Notices -->
+        <div>
+          <h2 class="col-heading">Important Notices</h2>
+          <div class="notice-stack" id="noticeContainer"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DARK STATS BANNER -->
+  <section class="stats-banner">
+    <div class="container">
+      <div class="stats-grid">
+        <div>
+          <div class="stat-num">1973</div>
+          <div class="stat-label">Established</div>
+        </div>
+        <div>
+          <div class="stat-num">75%</div>
+          <div class="stat-label">Min. Attendance</div>
+        </div>
+        <div>
+          <div class="stat-num">10:00</div>
+          <div class="stat-label">AM Opening Time</div>
+        </div>
+        <div>
+          <div class="stat-num">4:40</div>
+          <div class="stat-label">PM Closing Time</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAFF / FACULTY DIRECTORY -->
+  <section class="staff-section" id="staff">
+    <div class="container">
+      <div class="center-head">
+        <h2>Our Faculty &amp; Staff</h2>
+        <p>Principal aur shikshakon se seedha sampark karne ke liye niche diye gaye button par tap karein</p>
+      </div>
+      <div class="staff-grid" id="staffContainer"></div>
+    </div>
+  </section>
+
+  <!-- FULL-WIDTH NOSTALGIA PHOTO STRIP -->
+  <section id="gallery" class="photo-strip">
+    <div class="strip-item" onclick="openLightbox('Nostalgia1.jpg', 'Past Nostalgia — Purane students ki yaadgar group photo')">
+      <img src="Nostalgia1.jpg" alt="Past Nostalgia" onerror="this.src='https://placehold.co/600x400?text=Nostalgia1.jpg'" />
+      <div class="strip-overlay">Past Nostalgia</div>
+    </div>
+    <div class="strip-item" onclick="openLightbox('Yoga.jpg', 'International Yoga Day Celebration')">
+      <img src="Yoga.jpg" alt="International Yoga Day" onerror="this.src='https://placehold.co/600x400?text=Yoga.jpg'" />
+      <div class="strip-overlay">Yoga Day</div>
+    </div>
+    <div class="strip-item" onclick="openLightbox('SchoolView.jpg', 'School Campus Side View')">
+      <img src="SchoolView.jpg" alt="School Side View" onerror="this.src='https://placehold.co/600x400?text=SchoolView.jpg'" />
+      <div class="strip-overlay">Campus View</div>
+    </div>
+    <div class="strip-item" onclick="openLightbox('HeroSection.jpg', 'Main School Ground & Building')">
+      <img src="HeroSection.jpg" alt="Main School View" onerror="this.src='https://placehold.co/600x400?text=HeroSection.jpg'" />
+      <div class="strip-overlay">Main View</div>
+    </div>
+  </section>
+
+  <!-- DARK FOOTER -->
+  <footer class="footer-main" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="SandipaniLogo.png" alt="Logo" onerror="this.style.display='none'" />
+          <h4>Govt. Sandipani Vidyalaya, Nateran</h4>
+          <p>Police Station ke peeche, Nateran,<br />Dist. Vidisha, Madhya Pradesh – 464258</p>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#welcome">Parichay (About)</a></li>
+            <li><a href="#notices">Important Notices</a></li>
+            <li><a href="#staff">Teaching Staff</a></li>
+            <li><a href="#gallery">Past Nostalgia</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact &amp; Social</h4>
+          <ul class="footer-links">
+            <li>10:00 AM – 4:40 PM (Sunday Holiday)</li>
+            <li><a href="mailto:excellencenateran@gmail.com">excellencenateran@gmail.com</a></li>
+            <li><a href="https://www.instagram.com/sandipani_vidhyalaya_nateran" target="_blank" rel="noopener">Instagram: @sandipani_vidhyalaya_nateran</a></li>
+            <li>Facebook: Coming Soon</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; Govt. Sandipani Vidyalaya, Nateran (M.P.)</span>
+        <span>Website by <a href="https://satyexstudio.vercel.app" target="_blank" rel="noopener">SatyexStudio</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Preview" />
+    <div class="lightbox-cap" id="lightboxCap"></div>
+  </div>
+
+  <script>
+    const notices = [
+      { tag: "NEW", title: "Samay Par Upasthiti (Attendance Notice)", desc: "Prarthana Sabha (Morning Assembly) se 10 minute pehle school pahunchna anivarya hai. Late aane par gate band kar diya jayega." },
+      { tag: "IMP", title: "School Uniform & ID Card", desc: "Rozana saaf-suthri nirdharit school uniform aur ID card pehen kar aana zaroori hai. Bina uniform ke class mein baithne ki anumati nahi hogi." },
+      { tag: "ALERT", title: "Mobile Phone Pratibandh", desc: "School parisar ke andar chhatron dwara mobile phone ya kisi bhi electronic gadget ka upyog poornatah pratibandhit hai." },
+      { tag: "EXAM", title: "75% Upasthiti Anivarya", desc: "Board aur varshik pariksha mein baithne ke liye sabhi vidyarthiyon ki kam se kam 75% attendance hona zaroori hai." },
+      { tag: "RULE", title: "Chhutti Ke Liye Aavedan", desc: "Bina poorv anumati ya Pracharya/Kaksha Shikshak ke aavedan patra ke chhutti lene par anupasthiti (absent) darj ki jayegi." }
+    ];
+
+    const staff = [
+      { name: "R.G. Kurmi", role: "Principal (Pracharya)", phone: "+91 98939 22103", highlight: true },
+      { name: "Sanjay Dhakad", role: "Teacher • Sanskrit", phone: "", highlight: true },
+      { name: "Prakash Ahirwar", role: "Teacher • English / Math", phone: "+91 96857 26009", highlight: false },
+      { name: "Anshu Dhakad", role: "Teacher • IT / ITES", phone: "+91 97522 20886", highlight: false },
+      { name: "Kuldeep Sen", role: "Teacher • Maths", phone: "+91 88892 64906", highlight: false },
+      { name: "Aditya Prajapati", role: "Teacher • Science", phone: "+91 86025 81060", highlight: false },
+      { name: "Aayush Dubey", role: "Teacher • Social Science", phone: "+91 81207 68394", highlight: false },
+      { name: "Santosh Dhakad", role: "Coach • Sports & NCC", phone: "+91 88276 73045", highlight: false },
+      { name: "Sonam Kushwah", role: "Teacher • Hindi", phone: "", highlight: false }
+    ];
+
+    document.getElementById("noticeContainer").innerHTML = notices.map(n => `
+      <div class="notice-row">
+        <div class="notice-badge-box">${n.tag}</div>
+        <div>
+          <h4>${n.title}</h4>
+          <p>${n.desc}</p>
+        </div>
+      </div>
+    `).join("");
+
+    document.getElementById("staffContainer").innerHTML = staff.map(s => {
+      const tel = s.phone ? s.phone.replace(/\s+/g, "") : "";
+      return `
+        <div class="staff-card ${s.highlight ? "highlight" : ""}">
+          <div class="staff-role">${s.role}</div>
+          <h3>${s.name}</h3>
+          <p class="staff-phone">${s.phone ? s.phone : "Contact via School Office"}</p>
+          ${s.phone
+            ? `<a class="staff-btn" href="tel:${tel}">Call Now</a>`
+            : `<span class="staff-btn office">School Office</span>`}
+        </div>
+      `;
+    }).join("");
+
+    function openLightbox(src, cap) {
+      const img = document.getElementById("lightboxImg");
+      img.src = src;
+      img.onerror = () => { img.src = "https://placehold.co/900x600?text=" + encodeURIComponent(src); };
+      document.getElementById("lightboxCap").textContent = cap || "";
+      document.getElementById("lightbox").classList.add("open");
+    }
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileDrawer = document.getElementById("mobileDrawer");
+    menuBtn.addEventListener("click", () => mobileDrawer.classList.toggle("open"));
+    function closeMenu() { mobileDrawer.classList.remove("open"); }
+  </script>
+</body>
+</html>
